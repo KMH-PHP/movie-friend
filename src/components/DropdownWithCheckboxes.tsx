@@ -9,7 +9,7 @@ const DropdownWithCheckboxes: React.FC = () => {
   // const [selectedItems, setSelectedItems] = useState<string[]>([]);
      
 
-    const { data: categories, isLoading } = useQuery({
+    const { data: categories } = useQuery({
       queryKey: ['category'],
       queryFn: getCategory
     })
@@ -56,7 +56,7 @@ const DropdownWithCheckboxes: React.FC = () => {
       {open && (
         <div className="absolute mt-2 z-10 w-38 bg-linear-[#081c3d_5%,#081c3d_60%] divide-y divide-gray-100 rounded-lg shadow ">
           <ul className="p-3 space-y-3 text-sm text-gray-700 border border-white rounded-xl text-white font-medium font-serif" aria-labelledby="dropdownCheckboxButton">
-            {categories ? categories.map((c) =>  <li>
+            {categories ? categories.map((c: any) =>  <li>
               <div className="flex items-center">
                 <input id="checkbox-item-1" value={c.categoryName} checked={selectedCategories.includes(c.categoryName)} onChange={handleSelected}  type="checkbox" className="w-4 h-4"/>
                 <label htmlFor="checkbox-item-1"   className="ms-2">{c.categoryName}</label>

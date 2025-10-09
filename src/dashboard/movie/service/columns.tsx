@@ -17,7 +17,7 @@ interface Movie {
  export const columns = (handleDelete: (id: string) => void, handleUpdate: (id: string) => void): TableColumn<Movie>[] => [
   {
     name: 'No',
-    selector: (row: Movie, index?: number) => (index || 0) + 1,
+    selector: (_: Movie, index?: number) => (index || 0) + 1,
     width: '50px',
   },
   {

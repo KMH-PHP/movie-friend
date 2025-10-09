@@ -1,12 +1,10 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState } from 'react'
 import { FaLongArrowAltLeft } from "react-icons/fa";
 import { useNavigate, useParams } from 'react-router-dom';
 
 import { IoCloudDoneOutline } from "react-icons/io5";
 import { IoCloudUploadOutline } from "react-icons/io5";
-import {  addMovie } from './service/postMovie';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { deleteMovie } from './service/deleteMovie';
 import { getMovie } from './service/getMovie';
 import { getCategory } from '../category/service/getCategory';
 import { updateMovie } from './service/updateMovie';
@@ -45,7 +43,7 @@ const AddMovie: React. FC= () => {
         queryFn: getMovie
       })
 
-    const editMovie = movies?.find((m: string) => m._id === id);
+    const editMovie = movies?.find((m: any) => m._id === id);
 
     console.log(editMovie)
 
@@ -57,7 +55,7 @@ const AddMovie: React. FC= () => {
     const [category, setCategory] = useState(editMovie?.category || "");
     const [imageUrl, setImageUrl] = useState(editMovie?.imageUrl || "");
 
-    const {data: categories, isLoading }= useQuery({queryKey: ['category'],
+    const {data: categories }= useQuery({queryKey: ['category'],
         queryFn: getCategory
 
     })
@@ -78,7 +76,7 @@ const AddMovie: React. FC= () => {
       onSuccess: () => queryClient.invalidateQueries({ queryKey: ['movie']})
     })
 
-        const handleFileUpload = async(event) => {
+        const handleFileUpload = async(event: any) => {
             const file = event.target.files[0];
 
             if(!file) return;
@@ -172,7 +170,7 @@ const handleSubmit = () => {
                                 <label htmlFor="underline_select" className="sr-only">Underline select</label>
                                 <select id="underline_select" value={category} onChange={(e) => setCategory(e.target.value)} className="block py-2.5 px-0 w-full text-sm text-white bg-transparent border-0 border-b-2 border-gray-200 appearance-none  focus:outline-none focus:ring-0 focus:border-gray-200 peer">
                                     <option selected>Choose a category</option>
-                                    {categories?.map((category, index) => (
+                                    {categories?.map((category: any, index: number) => (
                                         <option key={index} value={category.categoryName} className="text-black">{category.categoryName}</option>))}
                                 </select>
                             </div>

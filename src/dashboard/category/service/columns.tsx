@@ -11,7 +11,7 @@ interface Category {
 export const columns = (handleDelete: (id: string) => void): TableColumn<Category>[] => [
     {
         name: 'No',
-        selector: (row: Category, index?: number) => (index || 0) + 1,
+        selector: (_: Category, index?: number) => (index || 0) + 1,
         width: '50px'  
     },
     {

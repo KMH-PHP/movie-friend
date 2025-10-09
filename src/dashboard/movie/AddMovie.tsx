@@ -1,13 +1,11 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { FaLongArrowAltLeft } from "react-icons/fa";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 import { IoCloudDoneOutline } from "react-icons/io5";
 import { IoCloudUploadOutline } from "react-icons/io5";
 import { addMovie } from "./service/postMovie";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { deleteMovie } from "./service/deleteMovie";
-import { getMovie } from "./service/getMovie";
 import { getCategory } from "../category/service/getCategory";
 import { FaPlus } from "react-icons/fa";
 
@@ -28,7 +26,6 @@ const linkStyle = () => ({
 const AddMovie: React.FC = () => {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
-  const [plus, setPlus] = useState();
 
   const [noImage, setNoImage] = useState(true);
   const [name, setName] = useState("");
@@ -38,7 +35,7 @@ const AddMovie: React.FC = () => {
   const [category, setCategory] = useState("");
   const [imageUrl, setImageUrl] = useState("");
 
-  const { data: categories, isLoading } = useQuery({
+  const { data: categories } = useQuery({
     queryKey: ["category"],
     queryFn: getCategory,
   });
@@ -56,7 +53,7 @@ const AddMovie: React.FC = () => {
     },
   });
 
-  const handleFileUpload = async (event) => {
+  const handleFileUpload = async (event: any) => {
     const file = event.target.files[0];
 
     if (!file) return;
@@ -225,7 +222,7 @@ const AddMovie: React.FC = () => {
               className="block py-2.5 px-0 w-full text-sm text-white bg-transparent border-0 border-b-2 border-gray-200 appearance-none  focus:outline-none focus:ring-0 focus:border-gray-200 peer"
             >
               <option selected>Choose a category</option>
-              {categories?.map((category, index) => (
+              {categories?.map((category: any, index: number) => (
                 <option
                   key={index}
                   value={category.categoryName}

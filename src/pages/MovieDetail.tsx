@@ -1,8 +1,7 @@
 import React from "react";
 import SuggestMovie from "./SuggestMovie";
 import { useParams } from "react-router-dom";
-import { DB_CONSTANT } from "../constants/dbconstant";
-import { FaHeart, FaRegHeart } from "react-icons/fa";
+import { FaHeart } from "react-icons/fa";
 import { AiFillDislike } from "react-icons/ai";
 import { getMovie } from "../dashboard/movie/service/getMovie";
 import { useQuery } from "@tanstack/react-query";
@@ -24,7 +23,7 @@ const MovieDetail: React.FC = () => {
     queryFn: getMovie
   })
 
-  const movieDetail = movies?.find((m) => m._id == id);
+  const movieDetail = movies?.find((m: any) => m._id == id);
 
  
 

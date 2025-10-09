@@ -1,13 +1,6 @@
 import axios from "axios";
 
-interface MovieData {
-    name: string;
-    movieUrl: string;
-    loveCount: number;
-    review: string;
-    category: string;
-    imageUrl: string;
-}
+
 
 export const addMovie = async (movie: {name: string,
     movieUrl: string,

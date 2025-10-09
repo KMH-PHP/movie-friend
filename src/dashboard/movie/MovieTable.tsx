@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React from 'react'
 import { FaPlus } from "react-icons/fa";
 import { Link, useNavigate } from 'react-router-dom';
 import DataTable from 'react-data-table-component';
@@ -7,9 +7,9 @@ import { columns } from './service/columns';
 
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { deleteMovie } from './service/deleteMovie';
-import { updateMovie } from './service/updateMovie';
+
 import Loader from '../../components/Loader';
-import { useBearStore } from '../../store/store';
+// import { useBearStore } from '../../store/store';
 
 
 const linkStyle = ( path: string) => ({
@@ -41,7 +41,7 @@ const MovieTable : React.FC = () => {
   //   mutationFn: delete
   // })
 
-      const {bears, increase} = useBearStore(state => state)
+      // const {bears, increase} = useBearStore(state => state)
   
 
 const deleteMutation = useMutation({

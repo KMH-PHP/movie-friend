@@ -1,4 +1,4 @@
-import React, { use, useEffect, useState } from 'react'
+import React from 'react'
 import { FaPlus } from "react-icons/fa";
 import { Link } from 'react-router-dom';
 import DataTable from 'react-data-table-component';
@@ -23,7 +23,6 @@ const linkStyle = ( path: string) => ({
         fontFamily: 'ui-serif',
 })
 const Category: React.FC = () => {
-     const [category, setCategory] = useState([]);
      const queryClient = useQueryClient();
     
       const handleDelete = (id: string) => {

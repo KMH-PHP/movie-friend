@@ -1,15 +1,11 @@
-import React, { useEffect } from "react";
-import { DB_CONSTANT } from "../constants/dbconstant";
+import React from "react";
 
-import { FaRegHeart } from "react-icons/fa";
 import { FaHeart } from "react-icons/fa6";
-import { AiOutlineDislike } from "react-icons/ai";
-import { AiFillDislike } from "react-icons/ai";
+
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { getMovie } from "../dashboard/movie/service/getMovie";
 import Loader from "../components/Loader";
-import { useSelector } from "react-redux";
 import { useBearStore } from "../store/store";
 
 const Movie: React.FC = () => {
