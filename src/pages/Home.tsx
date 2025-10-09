@@ -7,8 +7,9 @@ import Footer from '../components/Footer'
 const Home: React.FC = () => {
   return (
     <div>
-        <Slider />
+       
         <TopMovies />
+         {/* <Slider /> */}
         <Movie />
         <Footer />
     </div>

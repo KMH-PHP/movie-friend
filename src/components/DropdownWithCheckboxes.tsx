@@ -1,32 +1,41 @@
 import React, { useState } from "react";
-import { useDispatch, useSelector } from 'react-redux';
-import { addItem, removeItem } from '../store/headerSlice';
+import { useQuery } from "@tanstack/react-query";
+import { getCategory } from "../dashboard/category/service/getCategory";
+import { useBearStore } from "../store/store";
 
 
 const DropdownWithCheckboxes: React.FC = () => {
   const [open, setOpen] = useState(false);
-  const [selectedItems, setSelectedItems] = useState<string[]>([]);
- 
-    const dispatch = useDispatch();
+  // const [selectedItems, setSelectedItems] = useState<string[]>([]);
+     
+
+    const { data: categories, isLoading } = useQuery({
+      queryKey: ['category'],
+      queryFn: getCategory
+    })
+
+    const {setSelectedCategories, selectedCategories} = useBearStore(state => state)
+
+
+    const handleSelected = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const value = e.target.value;
+  const checked = e.target.checked;
+
+  if (checked) {
+    // checked => add to array
+    setSelectedCategories([...selectedCategories, value]);
+  } else {
+    // unchecked => remove from array
+    setSelectedCategories(selectedCategories.filter((item) => item !== value));
+  }
+};
 
     
-  const handleCheckedValue = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const value = event.target.value;
-    const isChecked = event.target.checked;
-
-    if(isChecked) {
-        setSelectedItems([...selectedItems, value]);
-        dispatch(addItem(value));
-    }else {
-        setSelectedItems(selectedItems.filter(item => item !== value));
-        dispatch(removeItem(value));
-    }
-  }
-
-  console.log(selectedItems);
-
   return (
     <div className="relative inline-block text-left ">
+         {/* <button onClick={() => {
+        increase(1)
+      }}>Bear count - {bears}</button>                                         */}
       <button
         onClick={() => setOpen(!open)}
         className="text-white font-medium 
@@ -47,18 +56,14 @@ const DropdownWithCheckboxes: React.FC = () => {
       {open && (
         <div className="absolute mt-2 z-10 w-38 bg-linear-[#081c3d_5%,#081c3d_60%] divide-y divide-gray-100 rounded-lg shadow ">
           <ul className="p-3 space-y-3 text-sm text-gray-700 border border-white rounded-xl text-white font-medium font-serif" aria-labelledby="dropdownCheckboxButton">
-            <li>
+            {categories ? categories.map((c) =>  <li>
               <div className="flex items-center">
-                <input id="checkbox-item-1" value="option1"  onChange={handleCheckedValue} type="checkbox" className="w-4 h-4"/>
-                <label htmlFor="checkbox-item-1"   className="ms-2">Option 1</label>
+                <input id="checkbox-item-1" value={c.categoryName} checked={selectedCategories.includes(c.categoryName)} onChange={handleSelected}  type="checkbox" className="w-4 h-4"/>
+                <label htmlFor="checkbox-item-1"   className="ms-2">{c.categoryName}</label>
               </div>
-            </li>
-            <li>
-              <div className="flex items-center">
-                <input id="checkbox-item-2" value="option2" onChange={handleCheckedValue}  type="checkbox" className="w-4 h-4"/>
-                <label htmlFor="checkbox-item-2" className="ms-2">Option 2</label>
-              </div>
-            </li>
+            </li>) : ""}
+           
+           
           </ul>
         </div>
       )}

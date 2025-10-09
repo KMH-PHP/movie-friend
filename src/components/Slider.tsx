@@ -7,11 +7,11 @@ const images = [ nowandever, demonslayer, batman ]
 
 const Slider: React.FC = () => {
   return (
-    <div className='md:max-w-7xl w-[90%] mx-auto mt-10'>
+    <div className='md:max-w-7xl w-[90%] mx-auto mt-10 '>
          <Carousel  infiniteLoop showArrows={false} showIndicators={true} showThumbs={false}   interval={3000} transitionTime={1000} swipeable autoPlay={true} showStatus={false} >
                 {images.map((i, index) => (
-                    <div className='h-[600px]' key={index}>
-                        <img key={index} src={i} alt='image' className='w-full h-full'/>
+                    <div className='' key={index}>
+                        <img key={index} src={i} alt='image' className='w-full max-w-[400px] aspect-[2/2] rounded-xl'/>
                     </div>
                 ))}
                 
