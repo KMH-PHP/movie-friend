@@ -14,7 +14,8 @@ interface Movie {
   category: string | string[];
 }
 
- export const columns = (handleDelete: (id: string) => void, handleUpdate: (id: string) => void): TableColumn<Movie>[] => [
+
+export const columns = (handleDelete: (id: string) => void, handleUpdate: (id: string) => void): TableColumn<Movie>[] => [
   {
     name: 'No',
     selector: (_: Movie, index?: number) => (index || 0) + 1,
